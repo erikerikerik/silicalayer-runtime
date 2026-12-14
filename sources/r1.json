@@ -1,0 +1,113 @@
+{
+  "release": "comfyui-0.43.0-macos-arm64-r1",
+  "sources_release": "comfyui-0.43.0-macos-arm64-r1-sources",
+  "note": "Corresponding source for the copyleft (GPL/LGPL) parts of runtime release r1, plus the build recipes. r1's own assets are not changed. ComfyUI's source is already attached to r1 itself.",
+  "items": [
+    {
+      "name": "ComfyUI frontend 1.57.4 (comfyui_frontend_package), GPL-3.0",
+      "file": "ComfyUI_frontend-v1.57.4.tar.gz",
+      "urls": [
+        "https://github.com/Comfy-Org/ComfyUI_frontend/archive/refs/tags/v1.57.4.tar.gz"
+      ]
+    },
+    {
+      "name": "comfyui_frontend_package 1.57.4 as published on PyPI (the built files we ship)",
+      "file": "comfyui_frontend_package-1.57.4.tar.gz",
+      "pypi_sdist": [
+        "comfyui-frontend-package",
+        "1.57.4"
+      ]
+    },
+    {
+      "name": "comfy-aimdo 0.6.0, GPL-3.0",
+      "file": "comfy-aimdo-v0.6.0.tar.gz",
+      "urls": [
+        "https://github.com/Comfy-Org/comfy-aimdo/archive/refs/tags/v0.6.0.tar.gz",
+        "https://github.com/Comfy-Org/comfy-aimdo/archive/refs/tags/0.6.0.tar.gz"
+      ]
+    },
+    {
+      "name": "comfyui-embedded-docs 0.5.15, GPL-3.0",
+      "file": "embedded-docs-v0.5.15.tar.gz",
+      "urls": [
+        "https://github.com/Comfy-Org/embedded-docs/archive/refs/tags/v0.5.15.tar.gz",
+        "https://github.com/Comfy-Org/embedded-docs/archive/refs/tags/0.5.15.tar.gz"
+      ]
+    },
+    {
+      "name": "comfyui-embedded-docs 0.5.15 as published on PyPI",
+      "file": "comfyui_embedded_docs-0.5.15.tar.gz",
+      "pypi_sdist": [
+        "comfyui-embedded-docs",
+        "0.5.15"
+      ]
+    },
+    {
+      "name": "PyAV 19.0.2 (av), BSD-3-Clause: the package that bundles FFmpeg",
+      "file": "av-19.0.2.tar.gz",
+      "pypi_sdist": [
+        "av",
+        "19.0.2"
+      ],
+      "sha256": "bebbc52598886480f4d861c575dc2b020785d6c04e1308680ddcc545e1b94c66"
+    },
+    {
+      "name": "pyav-ffmpeg 9.0.2-1: the scripts that built PyAV's FFmpeg (named by PyAV 19.0.2's scripts/ffmpeg-latest.json)",
+      "file": "pyav-ffmpeg-9.0.2-1.tar.gz",
+      "urls": [
+        "https://github.com/PyAV-Org/pyav-ffmpeg/archive/refs/tags/9.0.2-1.tar.gz"
+      ],
+      "libraries_from": "scripts/pkg.py",
+      "libraries": [
+        "ffmpeg",
+        "x264",
+        "x265",
+        "lame",
+        "dav1d",
+        "opus",
+        "vpx",
+        "svtav1",
+        "vmaf",
+        "webp"
+      ],
+      "required": [
+        "ffmpeg",
+        "x264",
+        "x265",
+        "lame"
+      ]
+    },
+    {
+      "name": "GCC 13.4.0 libquadmath, LGPL-2.1-or-later (in SciPy's wheel; libgfortran and libgcc_s are GPL-3.0 with the GCC Runtime Library Exception)",
+      "file": "gcc-13.4.0-libquadmath.tar.gz",
+      "subtree_of": {
+        "urls": [
+          "https://ftp.gnu.org/gnu/gcc/gcc-13.4.0/gcc-13.4.0.tar.xz"
+        ],
+        "paths": [
+          "gcc-13.4.0/libquadmath",
+          "gcc-13.4.0/COPYING.LIB",
+          "gcc-13.4.0/COPYING3",
+          "gcc-13.4.0/COPYING.RUNTIME"
+        ]
+      }
+    },
+    {
+      "name": "spandrel 0.4.2 licence (MIT): its wheel and PyPI release carry none",
+      "file": "LICENSE-spandrel.txt",
+      "urls": [
+        "https://raw.githubusercontent.com/chaiNNer-org/spandrel/v0.4.2/LICENSE",
+        "https://raw.githubusercontent.com/chaiNNer-org/spandrel/main/LICENSE"
+      ]
+    },
+    {
+      "name": "trampoline 0.1.2 licence (MIT): its wheel carries none and it has no source release on PyPI",
+      "file": "LICENSE-trampoline.txt",
+      "urls": [
+        "https://gitlab.com/ferreum/trampoline/-/raw/v0.1.2/LICENSE",
+        "https://gitlab.com/ferreum/trampoline/-/raw/master/LICENSE",
+        "https://gitlab.com/ferreum/trampoline/-/raw/main/LICENSE"
+      ]
+    }
+  ]
+}

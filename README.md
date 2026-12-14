@@ -25,8 +25,10 @@ sh scripts/build-macos-arm64.sh
 
 The script verifies every downloaded input and wheel. Output is written to the path printed at completion. The release's exact observed artifact metadata is in `release.json`.
 
-## Licensing
+## Licensing and source
 
-The build scripts in this repository are MIT licensed. The produced runtime is an aggregate of separately licensed components and is not relicensed as MIT. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the licence files inside the runtime, and each installed distribution's `.dist-info` metadata.
+The build scripts in this repository are MIT licensed. The produced runtime is an aggregate of separately licensed components and is not relicensed as MIT. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [python-package-licenses.tsv](python-package-licenses.tsv) (rebuilt from the wheels by `scripts/licence-table.py`), [licenses/](licenses/), the licence files inside the runtime, and each installed distribution's `.dist-info` metadata.
+
+Corresponding source for every GPL and LGPL part is published as its own release next to the binary one: `comfyui-0.43.0-macos-arm64-r1-sources` for r1. The list is [sources/r1.json](sources/r1.json); [`.github/workflows/corresponding-source.yml`](.github/workflows/corresponding-source.yml) collects it, checks every file's SHA-256 and attaches it. The binary release is never changed. Source on request: support@silicalayer.ai.
 
 No SilicaLayer application release is published from this repository.
