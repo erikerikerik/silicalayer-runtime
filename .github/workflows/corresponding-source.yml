@@ -1,0 +1,40 @@
+name: Corresponding source
+
+# Collects the source of every GPL/LGPL part of a runtime release (sources/<release>.json) and
+# attaches it to a separate "<tag>-sources" release. The binary release is never changed.
+# Run by hand: Actions › Corresponding source › Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Source list to collect"
+        default: "sources/r1.json"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download every source and check it
+        run: python3 scripts/fetch-sources.py "${{ inputs.spec }}" out
+
+      - name: Attach to the sources release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['sources_release'])" "${{ inputs.spec }}")
+          bin=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['release'])" "${{ inputs.spec }}")
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --title "Source for $bin" --target "$GITHUB_SHA" \
+              --notes "Corresponding source for the GPL and LGPL parts of [$bin](https://github.com/$GITHUB_REPOSITORY/releases/tag/$bin), and the scripts that built them. $bin itself is unchanged. See SOURCES.md for what each file is, where it came from and its SHA-256. Questions: support@silicalayer.ai."
+          fi
+          gh release upload "$tag" out/*
+          gh release view "$tag" --json assets --jq '.assets[] | "\(.name) \(.size)"'
