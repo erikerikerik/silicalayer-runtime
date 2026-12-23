@@ -1,87 +1,86 @@
-name	version	license_expression	classifiers	license_field
-aiohappyeyeballs	2.7.1		Python Software Foundation License	PSF-2.0
-aiohttp	3.14.5	Apache-2.0 AND MIT
-aiosignal	1.4.0		Apache Software License	Apache 2.0
-alembic	1.20.1	MIT
-annotated-doc	0.0.6	MIT
-annotated-types	0.8.0	MIT	MIT License
-anyio	4.16.0	MIT
-attrs	26.1.0	MIT
-av	19.0.2	BSD-3-Clause
-blake3	1.0.11			CC0-1.0 OR Apache-2.0
-certifi	2026.10.23		Mozilla Public License 2.0 (MPL 2.0)	MPL-2.0
-charset-normalizer	3.5.2			MIT
-click	8.5.1	BSD-3-Clause
-comfy-aimdo	0.6.0
-comfy-angle	0.1.1	BSD-3-Clause
-comfy-kitchen	0.2.40		Apache Software License	Apache-2.0
-comfyui-embedded-docs	0.5.15	GPL-3.0
-comfyui-workflow-templates-core	0.3.388	MIT
-comfyui-workflow-templates-json	0.1.123	MIT
-comfyui-workflow-templates-media-api	0.3.84	MIT
-comfyui-workflow-templates-media-assets-01	0.1.48	MIT
-comfyui-workflow-templates-media-assets-02	0.1.24	MIT
-comfyui-workflow-templates-media-image	0.3.160	MIT
-comfyui-workflow-templates-media-other	0.3.229	MIT
-comfyui-workflow-templates-media-video	0.3.101	MIT
-comfyui_frontend_package	1.57.4
-comfyui_workflow_templates	0.11.97			MIT
-einops	0.8.2		MIT License	MIT
-filelock	4.2.10	MIT
-frozenlist	1.8.0			Apache-2.0
-fsspec	2026.9.0	BSD-3-Clause
-h11	0.16.0		MIT License	MIT
-hf-xet	1.8.0	Apache-2.0	Apache Software License
-httpcore2	2.16.0	BSD-3-Clause	BSD License
-httpx2	2.16.0	BSD-3-Clause	BSD License
-huggingface_hub	2.4.0		Apache Software License	Apache-2.0
-idna	3.20	BSD-3-Clause
-Jinja2	3.1.6		BSD License
-kornia	0.9.0		Apache Software License	Apache-2.0
-kornia_rs	0.2.0		Apache Software License
-Mako	1.4.3	MIT
-markdown-it-py	4.3.0		MIT License
-MarkupSafe	3.0.4	BSD-3-Clause
-mdurl	0.1.2		MIT License
-mpmath	1.3.0		BSD License	BSD
-multidict	7.2.1	Apache-2.0
-networkx	3.7	BSD-3-Clause
-numpy	2.5.4	BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
-packaging	26.3	Apache-2.0 OR BSD-2-Clause
-pillow	13.0.0	MIT-CMU
-pip	26.2.1	MIT
-propcache	0.5.4			Apache-2.0
-psutil	7.2.2			BSD-3-Clause
-pydantic	2.14.3	MIT
-pydantic-settings	2.16.2	MIT	MIT License
-pydantic_core	2.50.4	MIT
-Pygments	2.21.0	BSD-2-Clause
-PyOpenGL	3.1.10		BSD License
-python-dotenv	1.2.4			BSD-3-Clause
-PyYAML	6.0.3		MIT License	MIT
-regex	2026.11.9	Apache-2.0 AND CNRI-Python
-requests	2.34.2		Apache Software License	Apache-2.0
-rich	15.0.0		MIT License	MIT
-safetensors	0.8.0		Apache Software License
-scipy	1.18.1		BSD License	Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.  All rights reserved.   Redistribution and use in source
-sentencepiece	0.2.3	Apache-2.0
-setuptools	81.0.0	MIT
-shellingham	1.5.4		ISC License (ISCL)	ISC License
-simpleeval	1.0.8		MIT License	MIT
-spandrel	0.4.2		MIT License	MIT
-SQLAlchemy	2.1.8	MIT
-sympy	1.14.0		BSD License	BSD
-tokenizers	0.23.3		Apache Software License
-torch	2.12.1			BSD-3-Clause
-torchaudio	2.11.0		BSD License
-torchsde	0.2.6		Apache Software License
-torchvision	0.27.1			BSD
-tqdm	4.70.1			MPL-2.0 AND MIT
-trampoline	0.1.2		MIT License	MIT
-transformers	5.22.2			Apache 2.0 License
-truststore	0.10.5	MIT
-typer	0.29.0	MIT
-typing-inspection	0.4.5	MIT
-typing_extensions	4.16.0	PSF-2.0
-urllib3	2.8.0	MIT
-yarl	1.25.1			Apache-2.0
+name	version	licence	basis	licence_files_in_wheel	bundled_native_libraries	bundled_licences
+aiohappyeyeballs	2.7.1	PSF-2.0	License field	1		
+aiohttp	3.14.5	Apache-2.0 AND MIT	License-Expression	2		
+aiosignal	1.4.0	Apache-2.0	License field	1		
+alembic	1.20.1	MIT	License-Expression	1		
+annotated-doc	0.0.6	MIT	License-Expression	1		
+annotated-types	0.8.0	MIT	License-Expression	1		
+anyio	4.16.0	MIT	License-Expression	1		
+attrs	26.1.0	MIT	License-Expression	1		
+av	19.0.2	BSD-3-Clause AND GPL-3.0-or-later	PyAV itself: License-Expression BSD-3-Clause; its bundled FFmpeg build: see bundled_licences	2	libSvtAv1Enc.4.2.0.dylib, libavcodec.63.1.102.dylib, libavdevice.63.1.102.dylib, libavfilter.12.1.102.dylib, libavformat.63.1.102.dylib, libavutil.61.1.102.dylib, libdav1d.7.dylib, libopus.0.dylib, libsharpyuv.0.1.2.dylib, libswresample.7.1.102.dylib, libswscale.10.1.102.dylib, libvmaf.3.dylib, libvpx.12.dylib, libwebp.7.2.0.dylib, libwebpmux.3.1.2.dylib, libx264.165.dylib, libx265.217.dylib	FFmpeg 9.0.2 (LGPL-3.0-or-later as built) linked with libx264 and libx265 (GPL-2.0-or-later) and LAME 3.101 (LGPL-2.0-or-later, static); with dav1d (BSD-2-Clause), Opus (BSD-3-Clause), libvpx (BSD-3-Clause), SVT-AV1 (BSD-3-Clause-Clear), libvmaf (BSD-2-Clause-Patent), libwebp (BSD-3-Clause). Because x264 and x265 are GPL, PyAV's bundled FFmpeg is distributed under GPL-3.0-or-later as a whole. See THIRD_PARTY_NOTICES.md
+blake3	1.0.11	CC0-1.0 OR Apache-2.0	License field	1		
+certifi	2026.10.23	MPL-2.0	License field	1		
+charset-normalizer	3.5.2	MIT	License field	1		
+click	8.5.1	BSD-3-Clause	License-Expression	1		
+comfy-aimdo	0.6.0	GPL-3.0-only	licence file in the wheel ("GNU General Public License v3.0")	1		
+comfy-angle	0.1.1	BSD-3-Clause	License-Expression	2	libEGL.dylib, libGLESv2.dylib	ANGLE libEGL and libGLESv2 (BSD-3-Clause; Chromium credits in the wheel)
+comfy-kitchen	0.2.40	Apache-2.0	License field	2		
+comfyui-embedded-docs	0.5.15	GPL-3.0	License-Expression	1		
+comfyui-workflow-templates-core	0.3.388	MIT	metadata; the wheel has no licence file (upstream Comfy-Org/workflow_templates LICENSE)	0		
+comfyui-workflow-templates-json	0.1.123	MIT	metadata; the wheel has no licence file (upstream Comfy-Org/workflow_templates LICENSE)	0		
+comfyui-workflow-templates-media-api	0.3.84	MIT	metadata; the wheel has no licence file (upstream Comfy-Org/workflow_templates LICENSE)	0		
+comfyui-workflow-templates-media-assets-01	0.1.48	MIT	metadata; the wheel has no licence file (upstream Comfy-Org/workflow_templates LICENSE)	0		
+comfyui-workflow-templates-media-assets-02	0.1.24	MIT	metadata; the wheel has no licence file (upstream Comfy-Org/workflow_templates LICENSE)	0		
+comfyui-workflow-templates-media-image	0.3.160	MIT	metadata; the wheel has no licence file (upstream Comfy-Org/workflow_templates LICENSE)	0		
+comfyui-workflow-templates-media-other	0.3.229	MIT	metadata; the wheel has no licence file (upstream Comfy-Org/workflow_templates LICENSE)	0		
+comfyui-workflow-templates-media-video	0.3.101	MIT	metadata; the wheel has no licence file (upstream Comfy-Org/workflow_templates LICENSE)	0		
+comfyui_frontend_package	1.57.4	GPL-3.0-only	upstream Comfy-Org/ComfyUI_frontend LICENSE (the wheel has no licence metadata or file)	0		
+comfyui_workflow_templates	0.11.97	MIT	License field	1		
+einops	0.8.2	MIT	License field	1		
+filelock	4.2.10	MIT	License-Expression	1		
+frozenlist	1.8.0	Apache-2.0	License field	1		
+fsspec	2026.9.0	BSD-3-Clause	License-Expression	1		
+h11	0.16.0	MIT	License field	1		
+hf-xet	1.8.0	Apache-2.0	License-Expression	1		
+httpcore2	2.16.0	BSD-3-Clause	License-Expression	1		
+httpx2	2.16.0	BSD-3-Clause	License-Expression	1		
+huggingface_hub	2.4.0	Apache-2.0	License field	1		
+idna	3.20	BSD-3-Clause	License-Expression	1		
+Jinja2	3.1.6	BSD-3-Clause	licence file in the wheel	1		
+kornia	0.9.0	Apache-2.0	License field	1		
+kornia_rs	0.2.0	Apache-2.0	licence file in the wheel	1		
+Mako	1.4.3	MIT	License-Expression	1		
+markdown-it-py	4.3.0	MIT	licence file in the wheel	2		
+MarkupSafe	3.0.4	BSD-3-Clause	License-Expression	1		
+mdurl	0.1.2	MIT	licence file in the wheel	1		
+mpmath	1.3.0	BSD-3-Clause	licence file in the wheel	1		
+multidict	7.2.1	Apache-2.0	License-Expression	1		
+networkx	3.7	BSD-3-Clause	License-Expression	1		
+numpy	2.5.4	BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0	License-Expression	20		
+packaging	26.3	Apache-2.0 OR BSD-2-Clause	License-Expression	3		
+pillow	13.0.0	MIT-CMU	License-Expression	1	libXau.6.dylib, libavif.16.4.2.dylib, libbrotlicommon.1.2.0.dylib, libbrotlidec.1.2.0.dylib, libfreetype.6.dylib, libharfbuzz.0.dylib, libjpeg.62.4.0.dylib, liblcms2.2.dylib, liblzma.5.dylib, libopenjp2.2.5.4.dylib, libpng16.16.dylib, libsharpyuv.0.dylib, libtiff.6.dylib, libwebp.7.dylib, libwebpdemux.2.dylib, libwebpmux.3.dylib, libxcb.1.1.0.dylib, libz.1.3.1.zlib-ng.dylib	libjpeg-turbo, libpng, libtiff, libwebp, libavif, FreeType (FTL), HarfBuzz, Little CMS, OpenJPEG, XZ (liblzma), Brotli, zlib-ng, libxcb, libXau: notices in the wheel's LICENSE
+propcache	0.5.4	Apache-2.0	License field	2		
+psutil	7.2.2	BSD-3-Clause	License field	1		
+pydantic	2.14.3	MIT	License-Expression	1		
+pydantic-settings	2.16.2	MIT	License-Expression	1		
+pydantic_core	2.50.4	MIT	License-Expression	1		
+Pygments	2.21.0	BSD-2-Clause	License-Expression	2		
+PyOpenGL	3.1.10	LicenseRef-PyOpenGL	classifier (BSD License); the wheel carries only freeglut's and GLE's licences, not PyOpenGL's own BSD-style license.txt (upstream mcfletch/pyopengl)	4		
+python-dotenv	1.2.4	BSD-3-Clause	License field	1		
+PyYAML	6.0.3	MIT	License field	1		
+regex	2026.11.9	Apache-2.0 AND CNRI-Python	License-Expression	1		
+requests	2.34.2	Apache-2.0	License field	2		
+rich	15.0.0	MIT	License field	1		
+safetensors	0.8.0	Apache-2.0	licence file in the wheel	1		
+scipy	1.18.1	BSD-3-Clause	licence file in the wheel (metadata's License field holds a copyright line)	5	libgcc_s.1.1.dylib, libgfortran.5.dylib, libquadmath.0.dylib	GCC 13.4.0 runtime: libgfortran and libgcc_s (GPL-3.0-or-later WITH GCC-exception-3.1), libquadmath (LGPL-2.1-or-later); OpenBLAS (BSD-3-Clause)
+sentencepiece	0.2.3	Apache-2.0	metadata; the wheel has no licence file (upstream google/sentencepiece LICENSE)	0		
+setuptools	81.0.0	MIT	License-Expression	17		
+shellingham	1.5.4	ISC	License field	1		
+simpleeval	1.0.8	MIT	License field	1		
+spandrel	0.4.2	MIT	classifier; the wheel has no licence file (upstream chaiNNer-org/spandrel LICENSE)	0		
+SQLAlchemy	2.1.8	MIT	License-Expression	2		
+sympy	1.14.0	BSD-3-Clause	licence file in the wheel	3		
+tokenizers	0.23.3	Apache-2.0	classifier; the wheel has no licence file (upstream huggingface/tokenizers LICENSE)	0		
+torch	2.12.1	BSD-3-Clause	License field	2	libc10.dylib, libomp.dylib, libshm.dylib, libtorch.dylib, libtorch_cpu.dylib, libtorch_global_deps.dylib, libtorch_python.dylib	LLVM OpenMP runtime libomp (Apache-2.0 WITH LLVM-exception OR MIT)
+torchaudio	2.11.0	BSD-2-Clause	licence file in the wheel	1	libc++.1.0.dylib	LLVM libc++ (Apache-2.0 WITH LLVM-exception)
+torchsde	0.2.6	Apache-2.0	licence file in the wheel	1		
+torchvision	0.27.1	BSD-3-Clause	licence file in the wheel	1	libc++.1.0.dylib, libjpeg.8.3.2.dylib, libpng16.16.dylib, libsharpyuv.0.1.2.dylib, libwebp.7.2.0.dylib, libz.1.3.2.dylib	LLVM libc++ (Apache-2.0 WITH LLVM-exception), libjpeg-turbo, libpng, libwebp, zlib
+tqdm	4.70.1	MPL-2.0 AND MIT	License field (MPL-2.0 AND MIT)	1		
+trampoline	0.1.2	MIT	metadata; the wheel has no licence file (upstream project LICENSE)	0		
+transformers	5.22.2	Apache-2.0	License field	1		
+truststore	0.10.5	MIT	License-Expression	1		
+typer	0.29.0	MIT	License-Expression	2		
+typing-inspection	0.4.5	MIT	License-Expression	1		
+typing_extensions	4.16.0	PSF-2.0	License-Expression	1		
+urllib3	2.8.0	MIT	License-Expression	1		
+yarl	1.25.1	Apache-2.0	License field	2		

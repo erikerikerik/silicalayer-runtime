@@ -40,6 +40,12 @@ tar -xzf "$COMFY_ARCHIVE" --strip-components=1 -C "$STAGE/ComfyUI"
 "$STAGE/python/bin/python3" -m pip install --disable-pip-version-check --no-input --require-hashes -r "$ROOT/requirements-macos-arm64.lock"
 "$STAGE/python/bin/python3" -m pip check
 
+# Notices travel inside the runtime (from r2): what each part is, its licence, the texts that
+# wheels leave out, and where the corresponding source is.
+mkdir -p "$STAGE/NOTICES"
+cp "$ROOT/THIRD_PARTY_NOTICES.md" "$ROOT/python-package-licenses.tsv" "$ROOT/LICENSE" "$STAGE/NOTICES/"
+cp -R "$ROOT/licenses" "$STAGE/NOTICES/licenses"
+
 # The secure application unpacker refuses links. Dereference the standalone
 # distribution's small set of internal aliases into regular files.
 cp -RL "$STAGE/." "$FLAT/"
