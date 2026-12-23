@@ -16,7 +16,9 @@ import io
 import json
 import re
 import sys
+import subprocess
 import tarfile
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -37,6 +39,19 @@ def first(urls):
         except Exception as e:  # noqa: BLE001 - try the next mirror, report all at the end
             errors.append(f"{u}: {e}")
     raise SystemExit("could not download any of:\n  " + "\n  ".join(errors))
+
+
+def git_archive(r):
+    """The archive GitHub served for a tag, made again from the tagged commit: same folder name, same gzip.
+
+    A repository rename changes the folder name inside GitHub's tag archive, and so its SHA-256, while the
+    code stays the same. The saved file must still match the SHA-256 the builders recorded."""
+    with tempfile.TemporaryDirectory() as d:
+        git = ["git", "-C", d]
+        subprocess.run(["git", "init", "-q", d], check=True)
+        subprocess.run(git + ["fetch", "-q", "--depth=1", r["repo"], r["commit"]], check=True)
+        tar = subprocess.run(git + ["archive", "--format=tar", f"--prefix={r['prefix']}", r["commit"]], check=True, capture_output=True).stdout
+    return subprocess.run(["gzip", "-n", "-6"], input=tar, check=True, capture_output=True).stdout
 
 
 def pypi_sdist(name, version):
@@ -103,8 +118,14 @@ def main():
                     raise SystemExit("pyav-ffmpeg pkg.py has no entry for: " + ", ".join(missing))
                 for name, lurl, lsha in libs:
                     fname = "ffmpeg-libs--" + lurl.rstrip("/").split("/")[-1]
-                    _, ldata = first([lurl])
-                    save(fname, ldata, f"{name}, as built into PyAV 19.0.2's FFmpeg by pyav-ffmpeg 9.0.2-1", lurl, lsha)
+                    what = f"{name}, as built into PyAV 19.0.2's FFmpeg by pyav-ffmpeg 9.0.2-1"
+                    rebuild = item.get("rebuild", {}).get(name)
+                    if rebuild:
+                        ldata = git_archive(rebuild)
+                        what += f"; rebuilt from {rebuild['repo']} commit {rebuild['commit']}, because {rebuild['why']}"
+                    else:
+                        _, ldata = first([lurl])
+                    save(fname, ldata, what, lurl, lsha)
 
     sums = "".join(f"{d}  {f}\n" for f, d, _, _, _ in rows)
     (out / "SHA256SUMS").write_text(sums)
