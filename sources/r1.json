@@ -75,7 +75,15 @@
         "x264",
         "x265",
         "lame"
-      ]
+      ],
+      "rebuild": {
+        "lamer": {
+          "repo": "https://github.com/basswood-io/bwlame",
+          "commit": "3ffd14f5531e0e5078e31eba4b2fb6ccc277b843",
+          "prefix": "lamer-3.101.0/",
+          "why": "the project was renamed lamer to bwlame after pyav-ffmpeg 9.0.2-1 recorded the archive, so GitHub now names its folder bwlame-3.101.0; the tag v3.101.0 still points to this commit"
+        }
+      }
     },
     {
       "name": "GCC 13.4.0 libquadmath, LGPL-2.1-or-later (in SciPy's wheel; libgfortran and libgcc_s are GPL-3.0 with the GCC Runtime Library Exception)",
