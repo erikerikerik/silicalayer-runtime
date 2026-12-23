@@ -122,7 +122,7 @@ def main():
                     rebuild = item.get("rebuild", {}).get(name)
                     if rebuild:
                         ldata = git_archive(rebuild)
-                        lurl = f"{lurl}, rebuilt from {rebuild['repo']} commit {rebuild['commit']}: {rebuild['why']}"
+                        what += f"; rebuilt from {rebuild['repo']} commit {rebuild['commit']}, because {rebuild['why']}"
                     else:
                         _, ldata = first([lurl])
                     save(fname, ldata, what, lurl, lsha)
